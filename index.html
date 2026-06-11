@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <style>
+        #profile {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 4rem 2rem;
+            gap: 3rem;
+        }
+
+        .profile-pic-container {
+            flex: 1;
+            max-width: 300px;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            border-radius: 50%;
+            border: 5px solid #00fff7;
+            box-shadow: 0 0 20px rgba(0, 255, 247, 0.3);
+            animation: profilePic 1.5s ease-in-out;
+        }
+
+        @keyframes profilePic {
+            0% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .profile-pic-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .section-text {
+            flex: 2;
+            text-align: center;
+        }
+
+        .intro-text {
+            font-size: 1.2rem;
+            color: #bbbbbb;
+            margin-bottom: 0.5rem;
+        }
+
+        .title {
+            font-size: 2.5rem;
+            margin: 0.5rem 0;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #00fff7;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            animation: fadeInButtons 1s ease-in-out;
+        }
+
+        @keyframes fadeInButtons {
+            0% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: 3px solid #00fff7;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s ease;
+            background-color: transparent;
+            color: #00fff7;
+        }
+
+        .btn-glow {
+            background-color: #00fff7;
+            color: #0f0f0f;
+            box-shadow: 0 0 20px rgba(0, 255, 247, 0.5);
+        }
+
+        .btn-glow:hover {
+            background-color: #00cccc;
+            box-shadow: 0 0 30px rgba(0, 255, 247, 0.8);
+            transform: translateY(-5px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid #00fff7;
+            color: #00fff7;
+        }
+
+        .btn-outline:hover {
+            background-color: #00fff7;
+            color: #0f0f0f;
+            box-shadow: 0 0 10px #00fff7;
+            transform: translateY(-5px);
+        }
+
+        .social-container {
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .icon {
+            height: 3.5rem;
+            width: 3.5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background-color: #00fff7;
+            border-radius: 50%;
+            padding: 1rem;
+            box-shadow: 0 0 20px rgba(0, 255, 247, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 4px solid #00fff7;
+        }
+
+        .icon img {
+            width: 60%;
+            height: auto;
+            transition: filter 0.3s ease;
+        }
+
+        .icon:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 25px rgba(0, 255, 247, 0.9);
+            background-color: #00cccc;
+            border-color: #00cccc;
+        }
+
+        #about {
+            padding: 4rem 2rem;
+            background-color: #1a1a1a;
+            text-align: center;
+        }
+
+        .section-content {
+            margin-top: 2rem;
+            color: #cccccc;
+            font-size: 1rem;
+            line-height: 1.6;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+                margin-top: 1rem;
+            }
+
+            #profile {
+                flex-direction: column;
+            }
+
+            .btn-container {
+                gap: 1rem;
+            }
+
+            .nav-links li a {
+                padding: 0.5rem 1rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="nav.css">
+
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">Nik Ror</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="myblogs.html">MyBlogs</a></li>
+            <li><a href="interest.html">Interests</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+    </nav>
+    
+
+    <section id="profile">
+        <div class="profile-pic-container">
+            <img src="assets/Nik's Pp.jpeg" alt="Nik's Profile Picture">
+        </div>
+        <div class="section-text">
+            <p class="intro-text">Hello, I'm</p>
+            <h1 class="title">Nik Ror</h1>
+            <p class="subtitle">Web Developer</p>
+            <div class="btn-container">
+                <button class="btn btn-outline" onclick="window.open('./assets/Resume.pdf')">Download CV</button>
+                <button class="btn btn-glow" onclick="window.location.href='mailto:vishalmanotrasahab@example.com'">Email Me</button>
+            </div>
+            <div class="social-container">
+                <div id="social-container">
+                    <img src="assets/linkedin.png" alt="my linkedin pic" class="icon" onclick="location.href='https://linkedin.com/'">
+                    <img src="assets/github.png" alt="my github pic" class="icon" onclick="location.href='https://github.com/chnikai526'">          
+               </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <div class="section-content">
+            <p>I'm a passionate web developer. I am the guy they talk about in the saying
+                "Master of all trades, but a master of none". I am a jack of all trades and
+                I love to learn new things. I am a self-taught developer and I love to
+                learn new things. Soon I'll figure which part of the sea of the like should 
+                I dive into but for now I am looking from the surface. Have a look at the 
+                about section for my more information.
+            </p>
+        </div>
+    </section>
+</body>
+
+</html>

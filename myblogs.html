@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>myblogs</title>
+    <link rel="stylesheet" href="nav.css">
+    <style>
+        .scroll-container {
+            margin-top: 50px;
+            display: flex;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scroll-behavior: smooth;
+            padding: 10px;
+            gap: 20px;
+            perspective: 1000px;
+            scroll-snap-type: x mandatory;
+        }
+
+        .card {
+            flex-shrink: 0;
+            text-overflow: ellipsis;
+            scroll-snap-align: center;
+            max-width: 220px;
+            min-height: 300px;
+            display: grid;
+            background: linear-gradient(135deg, #1c1c1c, #292929);
+            padding: 20px;
+            border-radius: 25px;
+            box-shadow: 0 0 8px rgba(0, 255, 255, 0.2);
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+            color: #e0e0e0;
+            transform-style: preserve-3d;
+        }
+
+        .card:hover {
+            transform: scale(1.1) rotateY(5deg);
+            box-shadow: 0 0 15px #00f7ff, 0 0 30px rgba(0, 247, 255, 0.3);
+            background: linear-gradient(135deg, #222, #333);
+        }
+
+        .card h3 {
+            margin-top: 50px;
+            font-size: 20px;
+            color: #00f7ff;
+        }
+
+        .card p {
+            color: #cccccc;
+        }
+
+        ::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #00f7ff;
+            border-radius: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .card {
+                max-width: 180px;
+                min-height: 250px;
+            }
+        }
+    </style>
+    <meta name="description" content="Nik Ror's blog page showcasing funny incidents and personal stories.">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Nik Ror</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="myblogs.html">MyBlogs</a></li>
+            <li><a href="interest.html">Interests</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+    </nav>
+
+    <div id="carousel" class="scroll-container">
+        <div class="card">
+          <h3>Card 1</h3>
+          <p>I'll post the short funny incidents here. Once I got a goPro
+            I'll start posting the videos or photos with explaination here.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Card 2</h3>
+          <p>This is some content inside card 2.</p>
+        </div>
+        <div class="card">
+          <h3>Card 3</h3>
+          <p>This is some content inside card 3.</p>
+        </div>
+        <div class="card">
+          <h3>Card 4</h3>
+          <p>This is some content inside card 4.</p>
+        </div>
+        <div class="card">
+          <h3>Card 5</h3>
+          <p>This is some content inside card 4.</p>
+        </div>
+        <div class="card">
+          <h3>Card 6</h3>
+          <p>This is some content inside card 4.</p>
+        </div>
+      </div>
+</body>
+</html>
